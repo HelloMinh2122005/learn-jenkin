@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_DB: jenkin
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - 5434:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jenkin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build: ../
+    container_name: server
+    ports:
+      - 8080:8080
+    environment:
+      - DEV_DATABASE_URL=jdbc:postgresql://postgres:5432/jenkin
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=password
+    networks:
+      - app-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  jenkins-local:
+    image: docker.io/jenkins/jenkins:lts-jdk21
+    container_name: jenkins-local
+    ports:
+      - 8082:8080   # Jenkins UI
+      - 50000:50000 # Agent port
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  jenkins_home:

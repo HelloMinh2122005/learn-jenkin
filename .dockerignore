@@ -1,0 +1,39 @@
+# Maven build output
+target/
+
+# Maven wrapper jar (downloaded at build time)
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+.apt_generated
+
+# VS Code
+.vscode/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker / infra (not needed inside image)
+infra/
+Dockerfile
+.dockerignore
+
+# Docs
+HELP.md
+*.md
+
+# OS files
+.DS_Store
+Thumbs.db
