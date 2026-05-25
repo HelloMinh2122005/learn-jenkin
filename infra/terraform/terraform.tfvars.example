@@ -1,0 +1,12 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit real values.
+
+aws_region  = "ap-southeast-1"
+project     = "learn-jenkins"
+environment = "dev"
+
+jenkins_controller_ip = "0.0.0.0/0"
+
+# Adjust if you want larger/smaller agents:
+agent_cpu    = 1024   # 1 vCPU
+agent_memory = 2048   # 2 GB

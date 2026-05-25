@@ -37,5 +37,15 @@ build/
 Thumbs.db
 
 ### Docker ###
-# Keep Dockerfile and docker-compose tracked, but ignore local override files
 infra/docker-compose.override.yaml
+
+### Terraform ###
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+terraform.tfvars        # contains real secrets — never commit
+.terraformrc
+crash.log
+override.tf
+override.tf.json
